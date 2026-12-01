@@ -126,3 +126,7 @@ Lehnt dns4me eine Adresse ab (z. B. „keine private Residential-IP“ oder „n
 ## Hinweis
 
 Die Integration nutzt die interne Web-API von dns4me.net (`/api/user/server-status.json`), die auch die Check-Seite verwendet. Es gibt dafür keine offizielle Dokumentation; ändert dns4me die API, kann die Integration brechen.
+
+## Lizenz
+
+[MIT](LICENSE)
