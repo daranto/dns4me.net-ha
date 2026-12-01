@@ -1,0 +1,182 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "DNS4ME verbinden",
+        "description": "DNS4ME meldet ohne Passwort an. Gib die E-Mail-Adresse deines Kontos ein. Nutzt dein Konto eine Authenticator-App, kannst du zusätzlich deren geheimen Schlüssel eintragen. Dann meldet sich Home Assistant nach Ablauf der Session selbst wieder an.",
+        "data": {
+          "email": "E-Mail",
+          "totp_secret": "Authenticator-Schlüssel (optional)"
+        },
+        "data_description": {
+          "totp_secret": "Der Base32-Schlüssel aus der Einrichtung der Authenticator-App („Schlüssel manuell eingeben“). Leer lassen, um dich stattdessen mit einem Code anzumelden."
+        }
+      },
+      "email_code": {
+        "title": "Code aus der E-Mail",
+        "description": "DNS4ME hat einen 6-stelligen Code an {email} geschickt. Gib ihn hier ein.",
+        "data": {
+          "code": "Code"
+        }
+      },
+      "app_code": {
+        "title": "Code aus der Authenticator-App",
+        "description": "Gib den aktuellen 6-stelligen Code aus deiner Authenticator-App für {email} ein.",
+        "data": {
+          "code": "Code"
+        }
+      },
+      "servers": {
+        "title": "Server auswählen",
+        "description": "Wähle die Server, die überwacht werden sollen. Jeder wird ein Online/Offline-Sensor.",
+        "data": {
+          "servers": "Server"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut bei DNS4ME anmelden",
+        "description": "Die Session für {email} ist abgelaufen. Lass das Feld leer, um dich mit einem Code anzumelden, oder trag den Authenticator-Schlüssel für die automatische Anmeldung ein.",
+        "data": {
+          "totp_secret": "Authenticator-Schlüssel (optional)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "dns4me.net ist nicht erreichbar.",
+      "sign_in_failed": "DNS4ME hat die Anmeldung abgelehnt. Prüfe die E-Mail-Adresse.",
+      "invalid_code": "Der Code ist ungültig. Prüfe ihn oder fordere einen neuen an.",
+      "invalid_totp_secret": "Das ist kein gültiger Base32-Schlüssel.",
+      "totp_not_enabled": "Dieses Konto nutzt keine Authenticator-App. Lass das Feld leer und melde dich mit einem E-Mail-Code an.",
+      "totp_rejected": "DNS4ME hat den erzeugten Code abgelehnt. Prüfe den Schlüssel und die Systemzeit von Home Assistant.",
+      "no_server_selected": "Wähle mindestens einen Server."
+    },
+    "abort": {
+      "already_configured": "Dieses Konto ist bereits eingerichtet.",
+      "reauth_successful": "Erneut angemeldet.",
+      "cannot_connect": "Angemeldet, aber der Serverstatus konnte nicht geladen werden.",
+      "no_servers": "Das Konto hat keine Server zum Überwachen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "DNS4ME-Optionen",
+        "data": {
+          "servers": "Server",
+          "scan_interval": "Abfrageintervall"
+        }
+      }
+    },
+    "error": {
+      "no_server_selected": "Wähle mindestens einen Server."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "account_active": {
+        "name": "Konto aktiv"
+      },
+      "paid": {
+        "name": "Bezahltes Konto"
+      },
+      "ip_registered": {
+        "name": "IP registriert"
+      },
+      "attention": {
+        "name": "Handlungsbedarf"
+      }
+    },
+    "sensor": {
+      "public_ip": {
+        "name": "Öffentliche IP-Adresse"
+      },
+      "servers_online": {
+        "name": "Server online"
+      },
+      "servers_offline": {
+        "name": "Server offline"
+      },
+      "servers_unknown": {
+        "name": "Server unbekannt"
+      },
+      "active_until": {
+        "name": "Aktiv bis"
+      },
+      "checked_at": {
+        "name": "Letzte Serverprüfung"
+      }
+    },
+    "button": {
+      "run_check": {
+        "name": "Check erneut ausführen"
+      }
+    }
+  },
+  "services": {
+    "set_zone_current_ip": {
+      "name": "Aktuelle IP für Zone setzen",
+      "description": "Trägt die aktuelle öffentliche IP-Adresse von Home Assistant in eine DNS4ME-IP-Zone ein, wie „Add current IP“ in der Web-Konsole.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Konto",
+          "description": "DNS4ME-Konto. Kann weggelassen werden, wenn nur ein Konto eingerichtet ist."
+        },
+        "zone": {
+          "name": "Zone",
+          "description": "Nummer der Zone (1–3, wie „Zone 1“ unter dns4me.net/user-console/ip-access-zones) oder ihr Name."
+        }
+      }
+    },
+    "set_zone": {
+      "name": "Zone setzen",
+      "description": "Setzt Name und/oder Adresse einer DNS4ME-IP-Zone. Die Adresse kann eine IP-Adresse oder ein DynDNS-Hostname sein.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Konto",
+          "description": "DNS4ME-Konto. Kann weggelassen werden, wenn nur ein Konto eingerichtet ist."
+        },
+        "zone": {
+          "name": "Zone",
+          "description": "Nummer der Zone (1–3, wie „Zone 1“ unter dns4me.net/user-console/ip-access-zones) oder ihr Name."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Neuer Name der Zone. Weglassen, um ihn zu behalten; leerer Text entfernt ihn."
+        },
+        "address": {
+          "name": "Adresse",
+          "description": "IP-Adresse oder DynDNS-Hostname. Weglassen, um sie zu behalten; leerer Text leert die Zone."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_found": {
+      "message": "Dieses DNS4ME-Konto gibt es nicht."
+    },
+    "entry_required": {
+      "message": "Es sind mehrere oder keine DNS4ME-Konten eingerichtet. Wähle das Konto aus."
+    },
+    "entry_not_loaded": {
+      "message": "Das DNS4ME-Konto {title} ist nicht geladen."
+    },
+    "zone_not_found": {
+      "message": "Keine IP-Zone „{zone}“. Gib eine Nummer oder einen Namen an: {available}."
+    },
+    "zone_update_failed": {
+      "message": "DNS4ME konnte die Zone „{zone}“ nicht aktualisieren: {error}"
+    },
+    "auth_failed": {
+      "message": "Die DNS4ME-Session ist abgelaufen. Melde dich unter Einstellungen → Geräte & Dienste neu an."
+    },
+    "zone_rejected": {
+      "message": "DNS4ME hat {address} für Zone {number} nicht übernommen ({reason})."
+    },
+    "zone_rejected_non_residential": {
+      "message": "DNS4ME hat {address} für Zone {number} nicht übernommen: keine private (Residential-)IP-Adresse."
+    },
+    "zone_rejected_invalid": {
+      "message": "DNS4ME hat {address} für Zone {number} nicht übernommen: Die Adresse ließ sich nicht auflösen oder prüfen."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+set_zone_current_ip:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: dns4me
+    zone:
+      required: true
+      example: "1"
+      selector:
+        text:
+
+set_zone:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: dns4me
+    zone:
+      required: true
+      example: "2"
+      selector:
+        text:
+    name:
+      required: false
+      example: "Papa"
+      selector:
+        text:
+    address:
+      required: false
+      example: "papa.dyndns.org"
+      selector:
+        text:

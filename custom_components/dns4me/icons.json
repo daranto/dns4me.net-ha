@@ -1,0 +1,48 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "account_active": {
+        "default": "mdi:account-check"
+      },
+      "paid": {
+        "default": "mdi:credit-card-outline"
+      },
+      "ip_registered": {
+        "default": "mdi:map-marker-check"
+      }
+    },
+    "sensor": {
+      "public_ip": {
+        "default": "mdi:ip-network"
+      },
+      "servers_online": {
+        "default": "mdi:server"
+      },
+      "servers_offline": {
+        "default": "mdi:server-off"
+      },
+      "servers_unknown": {
+        "default": "mdi:server-minus"
+      },
+      "active_until": {
+        "default": "mdi:calendar-clock"
+      },
+      "checked_at": {
+        "default": "mdi:clock-check-outline"
+      }
+    },
+    "button": {
+      "run_check": {
+        "default": "mdi:refresh"
+      }
+    }
+  },
+  "services": {
+    "set_zone_current_ip": {
+      "service": "mdi:map-marker-plus"
+    },
+    "set_zone": {
+      "service": "mdi:map-marker-radius"
+    }
+  }
+}

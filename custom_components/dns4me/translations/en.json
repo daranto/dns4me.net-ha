@@ -1,0 +1,182 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect DNS4ME",
+        "description": "DNS4ME signs in without a password. Enter your account e-mail. If your account uses an authenticator app, you can also enter its secret key so Home Assistant can sign in again on its own when the session expires.",
+        "data": {
+          "email": "E-mail",
+          "totp_secret": "Authenticator secret key (optional)"
+        },
+        "data_description": {
+          "totp_secret": "The base32 key shown when setting up the authenticator app (\"enter key manually\"). Leave empty to sign in with a code instead."
+        }
+      },
+      "email_code": {
+        "title": "Code from e-mail",
+        "description": "DNS4ME sent a 6-digit code to {email}. Enter it here.",
+        "data": {
+          "code": "Code"
+        }
+      },
+      "app_code": {
+        "title": "Code from authenticator app",
+        "description": "Enter the current 6-digit code from your authenticator app for {email}.",
+        "data": {
+          "code": "Code"
+        }
+      },
+      "servers": {
+        "title": "Choose servers",
+        "description": "Select the servers to monitor. Each one becomes an online/offline sensor.",
+        "data": {
+          "servers": "Servers"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to DNS4ME again",
+        "description": "The session for {email} has expired. Leave the field empty to sign in with a code, or enter the authenticator secret key for automatic sign-in.",
+        "data": {
+          "totp_secret": "Authenticator secret key (optional)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach dns4me.net.",
+      "sign_in_failed": "DNS4ME rejected the sign-in. Check the e-mail address.",
+      "invalid_code": "The code is not valid. Check it or request a new one.",
+      "invalid_totp_secret": "This is not a valid base32 secret key.",
+      "totp_not_enabled": "This account does not use an authenticator app. Leave the field empty to sign in with an e-mail code.",
+      "totp_rejected": "DNS4ME rejected the generated code. Check the secret key and the Home Assistant system time.",
+      "no_server_selected": "Select at least one server."
+    },
+    "abort": {
+      "already_configured": "This account is already configured.",
+      "reauth_successful": "Signed in again successfully.",
+      "cannot_connect": "Signed in, but the server status could not be loaded.",
+      "no_servers": "The account has no servers to monitor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "DNS4ME options",
+        "data": {
+          "servers": "Servers",
+          "scan_interval": "Update interval"
+        }
+      }
+    },
+    "error": {
+      "no_server_selected": "Select at least one server."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "account_active": {
+        "name": "Account active"
+      },
+      "paid": {
+        "name": "Paid account"
+      },
+      "ip_registered": {
+        "name": "IP registered"
+      },
+      "attention": {
+        "name": "Needs attention"
+      }
+    },
+    "sensor": {
+      "public_ip": {
+        "name": "Public IP address"
+      },
+      "servers_online": {
+        "name": "Servers online"
+      },
+      "servers_offline": {
+        "name": "Servers offline"
+      },
+      "servers_unknown": {
+        "name": "Servers unknown"
+      },
+      "active_until": {
+        "name": "Active until"
+      },
+      "checked_at": {
+        "name": "Last server check"
+      }
+    },
+    "button": {
+      "run_check": {
+        "name": "Run check again"
+      }
+    }
+  },
+  "services": {
+    "set_zone_current_ip": {
+      "name": "Set current IP for zone",
+      "description": "Puts Home Assistant's current public IP address into a DNS4ME IP access zone, like \"Add current IP\" in the web console.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "DNS4ME account. Can be left out if only one account is configured."
+        },
+        "zone": {
+          "name": "Zone",
+          "description": "Zone number (1–3, as \"Zone 1\" at dns4me.net/user-console/ip-access-zones) or the zone's name."
+        }
+      }
+    },
+    "set_zone": {
+      "name": "Set zone",
+      "description": "Sets the name and/or address of a DNS4ME IP access zone. The address can be an IP address or a dynamic DNS hostname.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "DNS4ME account. Can be left out if only one account is configured."
+        },
+        "zone": {
+          "name": "Zone",
+          "description": "Zone number (1–3, as \"Zone 1\" at dns4me.net/user-console/ip-access-zones) or the zone's name."
+        },
+        "name": {
+          "name": "Name",
+          "description": "New zone name. Leave out to keep it, empty text removes it."
+        },
+        "address": {
+          "name": "Address",
+          "description": "IP address or dynamic DNS hostname. Leave out to keep it, empty text clears the zone."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_found": {
+      "message": "This DNS4ME account does not exist."
+    },
+    "entry_required": {
+      "message": "Several or no DNS4ME accounts are configured. Choose the account."
+    },
+    "entry_not_loaded": {
+      "message": "The DNS4ME account {title} is not loaded."
+    },
+    "zone_not_found": {
+      "message": "No IP access zone \"{zone}\". Use a number or a name: {available}."
+    },
+    "zone_update_failed": {
+      "message": "DNS4ME could not update zone \"{zone}\": {error}"
+    },
+    "auth_failed": {
+      "message": "The DNS4ME session has expired. Sign in again under Settings → Devices & services."
+    },
+    "zone_rejected": {
+      "message": "DNS4ME did not accept {address} for zone {number} ({reason})."
+    },
+    "zone_rejected_non_residential": {
+      "message": "DNS4ME did not accept {address} for zone {number}: not a residential IP address."
+    },
+    "zone_rejected_invalid": {
+      "message": "DNS4ME did not accept {address} for zone {number}: the address could not be resolved or verified."
+    }
+  }
+}

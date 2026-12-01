@@ -1,0 +1,18 @@
+{
+  "domain": "dns4me",
+  "name": "DNS4ME",
+  "after_dependencies": [
+    "frontend",
+    "http"
+  ],
+  "codeowners": [
+    "@daranto"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/daranto/dns4me.net-ha",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/daranto/dns4me.net-ha/issues",
+  "requirements": [],
+  "version": "1.1.0"
+}
